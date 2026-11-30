@@ -5,6 +5,14 @@ role: Senior Principal Software Engineer & Developer Program Technical Lead · R
 date: 2012-08-01
 status: shipped
 tags: [developer-experience, sdk, integrations, education, leadership]
+company: Ricoh USA
+headline: "Building a developer ecosystem"
+summary: "Enabling developers to extend enterprise technology through software, education, and technical collaboration."
+jobTitle: "Senior Principal Software Engineer & Developer Program Technical Lead"
+highlights:
+  - "Led technical initiatives supporting Ricoh’s developer ecosystem and embedded application platforms."
+  - "Collaborated with international engineering teams in Japan to connect platform capabilities with developer needs."
+  - "Empowered developers through SDKs, sample applications, technical documentation, and hands-on training."
 ---
 
 ## Making it easier to build on Ricoh

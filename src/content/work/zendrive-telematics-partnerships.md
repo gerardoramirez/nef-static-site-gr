@@ -5,6 +5,14 @@ role: Senior Solutions Engineer · Zendrive
 date: 2021-05-01
 status: shipped
 tags: [telematics, mobile, apis, product, leadership]
+company: Zendrive
+headline: "Connecting customer needs to technology"
+summary: "Helping organizations leverage mobile telematics technology to deliver new products and experiences."
+jobTitle: "Senior Solutions Engineer"
+highlights:
+  - "Led mobile SDK and API integrations across insurance, fintech, and consumer applications."
+  - "Guided partners through technical discovery, architecture, implementation, and production launches."
+  - "Influenced product and engineering direction through customer insights and technical requirements."
 ---
 
 ## Making the platform usable for partners

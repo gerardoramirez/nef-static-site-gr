@@ -5,6 +5,14 @@ role: Senior Solutions Engineer · Credit Karma
 date: 2024-07-01
 status: shipped
 tags: [fintech, integrations, partnerships]
+company: Credit Karma
+headline: "Simplifying financial integrations"
+summary: "Transforming how financial institutions integrate with a consumer financial marketplace."
+jobTitle: "Senior Solutions Engineer"
+highlights:
+  - "Reduced partner onboarding timelines from six months to two and a half months."
+  - "Simplified complex API integrations for banks, lenders, and fintech partners."
+  - "Leveraged AI-assisted engineering to accelerate integration development, technical discovery, and troubleshooting."
 ---
 
 ## Turning complexity into a clearer path

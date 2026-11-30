@@ -5,6 +5,14 @@ role: Staff Operations Engineer · Intuit
 date: 2026-07-01
 status: in-progress
 tags: [fintech, integrations, operations, partnerships]
+company: Intuit
+headline: "Engineering for marketplace scale"
+summary: "Reimagining partner onboarding through AI-driven engineering, intelligent automation, and scalable operational systems."
+jobTitle: "Staff Operations Engineer"
+highlights:
+  - "Designing AI-enabled workflows and agentic automation to streamline partner onboarding at scale."
+  - "Leveraging large language models (LLMs) and AI-assisted engineering to reduce operational friction and manual processes."
+  - "Driving AI adoption across engineering, product, and business operations to enable intelligent, scalable marketplace growth."
 ---
 
 ## Growing a marketplace through partnerships
