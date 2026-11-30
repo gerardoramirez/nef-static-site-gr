@@ -33,6 +33,7 @@ export const visits: Visit[] = [
   { name: 'Portugal', id: '620', flag: '🇵🇹', continent: 'Europe' },
   { name: 'France', id: '250', flag: '🇫🇷', continent: 'Europe' },
   { name: 'Canada', id: '124', flag: '🇨🇦', continent: 'North America' },
+  { name: 'Mexico', id: '484', flag: '🇲🇽', continent: 'North America' },
   { name: 'Cuba', id: '192', flag: '🇨🇺', continent: 'North America' },
   { name: 'Guatemala', id: '320', flag: '🇬🇹', continent: 'North America' },
   { name: 'Colombia', id: '170', flag: '🇨🇴', continent: 'South America' },
