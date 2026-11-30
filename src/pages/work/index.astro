@@ -4,7 +4,7 @@ import Navigation from '../../components/Navigation.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
 
-const items = (await getCollection('work'))
+const entries = (await getCollection('work'))
   .filter((item) => !item.data.draft)
   .sort((a, b) => {
     const dateA = a.data.date || new Date(0);
@@ -12,37 +12,54 @@ const items = (await getCollection('work'))
     return dateB.getTime() - dateA.getTime();
   });
 
+const formatDate = (date?: Date) =>
+  date
+    ? date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' })
+    : undefined;
+
 const baseUrl = import.meta.env.BASE_URL;
 const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
 ---
 
 <Layout
-  title="Work | Gerardo Ramirez"
-  description="Selected case studies and projects."
+  title="Selected Work | Gerardo Ramirez"
+  description="A collection of problems I’ve worked on, systems I’ve helped build, and lessons I’ve learned along the way."
   canonical={`${base}work`}
 >
   <Navigation />
   <main class="page-content">
     <div class="wrapper">
       <header class="page-header">
-        <h1>Work</h1>
-        <p>Case studies and projects that show how I approach complex problems.</p>
+        <h1>Selected Work</h1>
+        <p>A collection of problems I’ve worked on, systems I’ve helped build, and lessons I’ve learned along the way.</p>
       </header>
-      <ul class="plain-list">
-        {items.map((item) => (
-          <li>
-            <a href={`${base}work/${item.slug}`} class="list-title">{item.data.title}</a>
-            {item.data.description && <p>{item.data.description}</p>}
-            {(item.data.role || item.data.date) && (
+      <ol class="work-list">
+        {entries.map((item) => (
+          <li class="work-entry">
+            <article>
               <p class="meta">
-                {[item.data.role, item.data.date && new Date(item.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short' })]
-                  .filter(Boolean)
-                  .join(' · ')}
+                {[item.data.company, formatDate(item.data.date)].filter(Boolean).join(' · ')}
               </p>
-            )}
+              <h2>{item.data.headline ?? item.data.title}</h2>
+              {item.data.jobTitle && <p class="role">{item.data.jobTitle}</p>}
+              {item.data.summary && <p class="summary">{item.data.summary}</p>}
+              {item.data.highlights && (
+                <ul class="highlights">
+                  {item.data.highlights.map((point) => <li>{point}</li>)}
+                </ul>
+              )}
+              {item.data.caseStudy && (
+                <p class="case-study">
+                  <a href={`${base}work/${item.slug}`}>
+                    Read the case study<span class="visually-hidden">: {item.data.headline ?? item.data.title}</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                </p>
+              )}
+            </article>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </main>
   <Footer />
@@ -51,22 +68,46 @@ const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
 <style>
   .page-content { padding: var(--space-lg) 0 var(--space-xl); }
   .wrapper { animation: fade-rise 0.7s ease both; }
-  .page-header { margin-bottom: var(--space-xl); }
-  .page-header p { color: var(--color-text-muted); max-width: 38em; }
-  .plain-list { list-style: none; margin: 0; padding: 0; }
-  .plain-list > li {
-    margin-bottom: var(--space-lg);
-    padding-bottom: var(--space-md);
-    border-bottom: 1px solid var(--color-border);
+  .page-header { max-width: 52.5rem; margin-bottom: var(--space-xl); }
+  .page-header p { color: var(--color-text-muted); font-size: 1rem; line-height: 1.6; max-width: 38em; }
+
+  .work-list { list-style: none; margin: 0; padding: 0; max-width: 52.5rem; border-top: 1px solid var(--color-border); }
+  .work-entry { padding: 1.75rem 0; border-bottom: 1px solid var(--color-border); }
+
+  .work-entry p { line-height: 1.6; }
+  .meta { margin: 0 0 0.5rem; font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--color-text-muted); }
+  .work-entry h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 0.375rem; text-wrap: balance; }
+  .role { margin: 0 0 0.875rem; font-size: 0.9375rem; color: var(--color-secondary); }
+  .summary { margin: 0 0 0.875rem; font-size: 1rem; max-width: 40em; }
+
+  .highlights { list-style: disc; margin: 0; padding-left: 1.125rem; max-width: 42em; color: var(--color-secondary); font-size: 0.9375rem; line-height: 1.6; }
+  .highlights li { margin-bottom: 0.375rem; padding-left: 0.25rem; }
+  .highlights li:last-child { margin-bottom: 0; }
+  .highlights li::marker { color: var(--color-text-light); }
+
+  .case-study { margin: 1rem 0 0; font-size: 0.9375rem; }
+  .case-study a { color: var(--color-text); }
+  .case-study a:visited { color: var(--color-text); }
+  .case-study a:hover { color: var(--color-accent-hover); }
+  .case-study a:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; text-decoration: none; }
+  .arrow { display: inline-block; margin-left: 0.15em; transition: transform 0.2s ease; }
+  .case-study a:hover .arrow,
+  .case-study a:focus-visible .arrow { transform: translateX(2px); }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
-  .list-title {
-    display: inline-block;
-    font-size: 1.35rem;
-    color: var(--color-text);
-    margin-bottom: 0.35rem;
+
+  @media (max-width: 600px) {
+    .work-entry { padding: 1.5rem 0; }
+    .work-entry h2 { font-size: 1.375rem; }
   }
-  .list-title:visited { color: var(--color-text); }
-  .list-title:hover { color: var(--color-accent); }
-  .plain-list p { color: var(--color-text-muted); margin: 0 0 0.35rem; max-width: 40em; }
-  .meta { font-size: 0.875rem; }
 </style>

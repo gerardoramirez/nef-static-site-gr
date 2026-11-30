@@ -12,6 +12,13 @@ const workSchema = z.object({
   status: z.enum(['shipped', 'in-progress', 'archived']).optional(),
   image: z.string().optional(),
   draft: z.boolean().default(false),
+  // Selected Work index
+  company: z.string().optional(),
+  headline: z.string().optional(),
+  summary: z.string().optional(),
+  jobTitle: z.string().optional(),
+  highlights: z.array(z.string()).length(3).optional(),
+  caseStudy: z.boolean().default(true),
 });
 
 // Products
