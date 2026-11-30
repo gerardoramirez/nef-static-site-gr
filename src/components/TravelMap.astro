@@ -1,0 +1,312 @@
+---
+import { feature } from 'topojson-client';
+import { geoNaturalEarth1, geoPath, geoCentroid } from 'd3-geo';
+import countriesTopo from 'world-atlas/countries-110m.json';
+import { visits, continentOrder, UN_COUNTRY_COUNT } from '../data/travels';
+
+const WIDTH = 960;
+const HEIGHT = 500;
+
+const collection: any = feature(countriesTopo as any, (countriesTopo as any).objects.countries);
+const features = collection.features.filter((f: any) => f.properties.name !== 'Antarctica');
+
+const projection = geoNaturalEarth1().fitExtent(
+  [[8, 8], [WIDTH - 8, HEIGHT - 8]],
+  { type: 'FeatureCollection', features } as any,
+);
+const pathGen = geoPath(projection);
+
+const visitById = new Map(visits.map((v) => [v.id, v]));
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-');
+
+const countries = features.map((f: any) => {
+  const visit = visitById.get(String(f.id).padStart(3, '0'));
+  const marker = visit?.marker ? projection(geoCentroid(f)) : null;
+  return {
+    d: pathGen(f) ?? '',
+    visit,
+    marker,
+  };
+});
+
+const unvisited = countries.filter((c: any) => !c.visit);
+const visited = countries.filter((c: any) => c.visit);
+
+const continentsVisited = continentOrder.filter((c) => visits.some((v) => v.continent === c));
+const percent = Math.round((visits.length / UN_COUNTRY_COUNT) * 100);
+const groups = continentOrder
+  .map((continent) => ({
+    continent,
+    items: visits.filter((v) => v.continent === continent).sort((a, b) => a.name.localeCompare(b.name)),
+  }))
+  .filter((g) => g.items.length > 0);
+---
+
+<section class="travel" aria-labelledby="travel-heading">
+  <div class="travel-head">
+    <h2 id="travel-heading">Places I’ve been</h2>
+    <ul class="stats">
+      <li><strong>{visits.length}</strong> countries</li>
+      <li><strong>{continentsVisited.length}</strong> continents</li>
+      <li><strong>{percent}%</strong> of the world</li>
+    </ul>
+  </div>
+
+  <figure class="map-frame">
+    <svg
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      role="img"
+      aria-label={`World map highlighting ${visits.length} countries visited: ${visits.map((v) => v.name).join(', ')}.`}
+    >
+      <g class="land">
+        {unvisited.map((c: any) => <path d={c.d} />)}
+      </g>
+      <g class="visited">
+        {visited.map((c: any) => (
+          <path d={c.d} data-country={slug(c.visit.name)} data-name={c.visit.name} data-flag={c.visit.flag} />
+        ))}
+      </g>
+      <g class="markers" aria-hidden="true">
+        {countries
+          .filter((c: any) => c.marker)
+          .map((c: any) => (
+            <circle
+              cx={c.marker[0]}
+              cy={c.marker[1]}
+              r="4.5"
+              data-country={slug(c.visit.name)}
+              data-name={c.visit.name}
+              data-flag={c.visit.flag}
+            />
+          ))}
+      </g>
+    </svg>
+    <div class="tooltip" role="status" aria-live="polite" hidden></div>
+  </figure>
+
+  <div class="groups">
+    {groups.map((g) => (
+      <div class="group">
+        <h3>{g.continent} <span>{g.items.length}</span></h3>
+        <ul>
+          {g.items.map((v) => (
+            <li>
+              <button type="button" class="chip" data-country={slug(v.name)}>
+                <span aria-hidden="true">{v.flag}</span> {v.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.travel');
+  if (root) {
+    const tooltip = root.querySelector<HTMLElement>('.tooltip')!;
+    const frame = root.querySelector<HTMLElement>('.map-frame')!;
+    const targets = root.querySelectorAll<HTMLElement | SVGElement>('[data-country]');
+
+    const setActive = (slug: string | null) => {
+      targets.forEach((el) => el.classList.toggle('active', el.dataset.country === slug));
+    };
+
+    const show = (el: Element, clientX?: number, clientY?: number) => {
+      const name = el.getAttribute('data-name');
+      const flag = el.getAttribute('data-flag');
+      if (!name) return;
+      tooltip.textContent = `${flag ?? ''} ${name}`.trim();
+      tooltip.hidden = false;
+      const f = frame.getBoundingClientRect();
+      let x: number, y: number;
+      if (clientX !== undefined && clientY !== undefined) {
+        x = clientX - f.left;
+        y = clientY - f.top;
+      } else {
+        const r = el.getBoundingClientRect();
+        x = r.left + r.width / 2 - f.left;
+        y = r.top - f.top;
+      }
+      tooltip.style.left = `${Math.max(40, Math.min(f.width - 40, x))}px`;
+      tooltip.style.top = `${Math.max(20, y - 12)}px`;
+    };
+
+    const hide = () => {
+      tooltip.hidden = true;
+      setActive(null);
+    };
+
+    root.querySelectorAll<SVGElement>('svg [data-country]').forEach((el) => {
+      el.addEventListener('mouseenter', (e) => {
+        setActive(el.dataset.country!);
+        show(el, (e as MouseEvent).clientX, (e as MouseEvent).clientY);
+      });
+      el.addEventListener('mousemove', (e) => show(el, (e as MouseEvent).clientX, (e as MouseEvent).clientY));
+      el.addEventListener('mouseleave', hide);
+    });
+
+    root.querySelectorAll<HTMLElement>('.chip').forEach((chip) => {
+      const activate = () => {
+        const slug = chip.dataset.country!;
+        setActive(slug);
+        const target = root.querySelector(`svg path[data-country="${slug}"]`);
+        if (target) show(target);
+      };
+      chip.addEventListener('mouseenter', activate);
+      chip.addEventListener('focus', activate);
+      chip.addEventListener('click', activate);
+      chip.addEventListener('mouseleave', hide);
+      chip.addEventListener('blur', hide);
+    });
+  }
+</script>
+
+<style>
+  .travel {
+    margin-bottom: var(--space-xl);
+  }
+
+  .travel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+
+  .travel-head h2 {
+    margin: 0;
+  }
+
+  .stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .stats strong {
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-right: 0.2em;
+  }
+
+  .map-frame {
+    position: relative;
+    margin: 0 0 var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: var(--space-sm);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .land path {
+    fill: var(--color-surface-alt);
+    stroke: var(--color-background);
+    stroke-width: 0.5;
+  }
+
+  .visited path {
+    fill: var(--color-text);
+    stroke: var(--color-background);
+    stroke-width: 0.6;
+    cursor: pointer;
+    transition: fill 0.15s ease;
+  }
+
+  .visited path:global(.active) {
+    fill: var(--color-accent-hover);
+  }
+
+  .markers circle {
+    fill: var(--color-background);
+    stroke: var(--color-text);
+    stroke-width: 2;
+    cursor: pointer;
+    pointer-events: all;
+    transition: fill 0.15s ease;
+  }
+
+  .markers circle:global(.active) {
+    fill: var(--color-text);
+  }
+
+  .tooltip {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background: var(--color-text);
+    color: var(--color-background);
+    font-size: 0.8125rem;
+    line-height: 1;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .tooltip[hidden] {
+    display: none;
+  }
+
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .group h3 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-xs);
+  }
+
+  .group h3 span {
+    color: var(--color-text-light);
+    font-weight: 400;
+    margin-left: 0.25em;
+  }
+
+  .group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .chip:hover,
+  .chip:focus-visible,
+  .chip:global(.active) {
+    border-color: var(--color-text);
+    background: var(--color-background);
+  }
+</style>

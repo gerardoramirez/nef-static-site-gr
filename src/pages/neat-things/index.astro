@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Navigation from '../../components/Navigation.astro';
 import Footer from '../../components/Footer.astro';
+import TravelMap from '../../components/TravelMap.astro';
 import { getCollection } from 'astro:content';
 
 const items = (await getCollection('neat-things'))
@@ -31,6 +32,7 @@ const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
           programs, and other curiosities worth keeping.
         </p>
       </header>
+      <TravelMap />
       <ul class="card-grid">
         {items.map((item) => (
           <li>
