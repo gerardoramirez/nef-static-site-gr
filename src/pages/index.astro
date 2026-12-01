@@ -14,8 +14,18 @@ const sortByDate = (a: any, b: any) => {
   return dateB.getTime() - dateA.getTime();
 };
 
-const featuredWork = workItems.sort(sortByDate).slice(0, 3);
-const featuredProducts = products.slice(0, 2);
+const featuredWorkSlugs = [
+  'intuit-marketplace-onboarding',
+  'credit-karma-partner-integrations',
+  'enterprise-integration-platform',
+];
+const featuredWork = featuredWorkSlugs
+  .map((slug) => workItems.find((item) => item.slug === slug))
+  .filter((item) => item !== undefined);
+const featuredProductSlugs = ['dezurda', 'equipoazteca'];
+const featuredProducts = featuredProductSlugs
+  .map((slug) => products.find((item) => item.slug === slug))
+  .filter((item) => item !== undefined);
 const recentWriting = writing.sort(sortByDate).slice(0, 3);
 
 const baseUrl = import.meta.env.BASE_URL;
@@ -24,6 +34,7 @@ const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
 
 <Layout
   title="Gerardo Ramirez"
+  description="Gerardo Ramirez helps partners build and launch integrations across financial services, telematics, enterprise hardware, and AI."
   canonical={`${base}`}
 >
   <Navigation />
@@ -32,37 +43,24 @@ const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
     <div class="wrapper prose">
       <header class="intro-header">
         <h1 class="lede">
-          I build the bridges that make complex technology work for people.
+          I help partners go from integration to launch.
         </h1>
       </header>
 
       <div class="intro-body">
         <p>
-          For more than 15 years, I've worked where technology meets the people who
-          depend on it — turning complex requirements into integration paths that teams
-          can deliver and developers actually want to use.
+          I’m Gerardo Ramirez. For more than 15 years, I’ve helped teams build and launch
+          integrations across financial services, telematics, and enterprise hardware.
+          My work spans APIs, mobile SDKs, and developer programs.
         </p>
         <p>
-          That work has taken me across mobile SDKs, REST APIs, cloud platforms, and
-          full-stack systems, in industries from enterprise hardware to telematics to
-          financial technology. Along the way I've led engineering teams across three
-          continents, built developer programs and technical education, partnered with
-          product on long-term roadmaps, and mentored the people around me.
-        </p>
-        <p>
-          I believe technology should strengthen relationships, not complicate them,
-          and that the best solutions start with understanding people. Lately I've been
-          exploring how AI agents change the way we build, and you'll see that throughout
-          my writing and products.
-        </p>
-        <p>
-          Start with my <a href={`${base}work`}>work</a>, see what I'm <a href={`${base}products`}>building</a>, or read
-          what I'm <a href={`${base}writing`}>thinking about</a>. For the full story (roles, companies, and
-          timeline), find me on <a href="https://www.linkedin.com/in/gerardo-ramirez-09/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+          I start by talking with the people who will build, use, and support the
+          integration. Lately, I’ve been applying that same approach to AI agents, from
+          how coding teams guide them to how small publications use them day to day.
         </p>
         <div class="intro-buttons">
           <a href={`${base}work`} class="btn btn-primary">Explore my work</a>
-          <a href="https://www.linkedin.com/in/gerardo-ramirez-09/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View my LinkedIn</a>
+          <a href="https://www.linkedin.com/in/gerardo-ramirez-09/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
 
@@ -84,18 +82,25 @@ const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
       {featuredProducts.length > 0 && (
         <section class="list-section">
           <h2>Products</h2>
-          <ul class="plain-list">
+          <ul class="product-list">
             {featuredProducts.map((product) => (
-              <li>
-                <a
-                  href={product.data.url || `${base}products/${product.slug}`}
-                  class="list-title"
-                >
-                  {product.data.title}
-                </a>
-                {(product.data.description || product.data.tagline) && (
-                  <p>{product.data.description || product.data.tagline}</p>
+              <li class="product-card">
+                {product.data.image && (
+                  <img
+                    class="product-image"
+                    src={product.data.image}
+                    alt={product.data.imageAlt ?? product.data.title}
+                    loading="lazy"
+                  />
                 )}
+                <div class="product-card-copy">
+                  <h3>
+                    <a href={product.data.url || `${base}products/${product.slug}`}>
+                      {product.data.title}
+                    </a>
+                  </h3>
+                  <p>{product.data.description || product.data.tagline}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -133,7 +138,7 @@ const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
 
 <style>
   .page-content {
-    padding: clamp(3.5rem, 9vw, 7rem) 0 var(--space-xl);
+    padding: clamp(2rem, 4vw, 3rem) 0 var(--space-xl);
   }
 
   .prose {
@@ -141,40 +146,55 @@ const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   }
 
   .intro-header {
-    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 1.25rem;
   }
 
   .lede {
-    font-size: clamp(3.25rem, 8vw, 6.25rem);
-    font-weight: 500;
+    font-size: clamp(2.75rem, 5.2vw, 4.5rem);
+    font-weight: 700;
     letter-spacing: -0.065em;
-    line-height: 0.98;
+    line-height: 1;
     color: var(--color-text);
     margin-bottom: 0;
-    max-width: 15ch;
+    max-width: 19ch;
   }
 
   .intro-body {
-    margin-bottom: clamp(4rem, 9vw, 7rem);
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
   }
 
   .intro-body p {
     font-size: 1.0625rem;
-    line-height: 1.75;
-    margin-bottom: 1.25rem;
-    max-width: 54em;
+    line-height: 1.65;
+    margin-bottom: 0.85rem;
+    max-width: 68em;
   }
 
   .intro-buttons {
     display: flex;
     gap: 0.75rem;
-    margin-top: 2rem;
+    margin-top: 1.25rem;
     flex-wrap: wrap;
+    align-items: center;
   }
 
   .intro-buttons .btn {
     text-decoration: none;
     padding: 0.7rem 1rem;
+  }
+
+  .intro-buttons .btn-primary,
+  .intro-buttons .btn-primary:visited,
+  .intro-buttons .btn-primary:hover {
+    color: #fff;
+  }
+
+  .intro-buttons a:focus-visible,
+  .product-card a:focus-visible,
+  .list-title:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   .list-section {
@@ -228,17 +248,68 @@ const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
     max-width: 54em;
   }
 
+  .product-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .product-card {
+    border: 1px solid var(--color-border);
+    min-width: 0;
+  }
+
+  .product-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .product-card-copy {
+    padding: 1.5rem;
+  }
+
+  .product-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+  }
+
+  .product-card h3 a,
+  .product-card h3 a:visited {
+    color: var(--color-text);
+  }
+
+  .product-card p {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
   .more-link {
     margin-top: 1.25rem;
   }
 
   @media (max-width: 800px) {
     .lede {
-      font-size: clamp(3rem, 12vw, 4.5rem);
+      font-size: clamp(2.75rem, 9vw, 4rem);
     }
 
     .list-title {
       font-size: 1.125rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .product-list {
+      grid-template-columns: 1fr;
+    }
+
+    .product-card-copy {
+      padding: 1.25rem;
     }
   }
 </style>

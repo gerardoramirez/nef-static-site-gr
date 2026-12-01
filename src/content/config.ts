@@ -31,7 +31,11 @@ const productsSchema = z.object({
   tags: z.array(z.string()).default([]),
   date_launched: z.date().optional(),
   image: z.string().optional(),
+  imageAlt: z.string().optional(),
   draft: z.boolean().default(false),
+}).refine((product) => !product.image || Boolean(product.imageAlt), {
+  message: 'Products with an image must include descriptive imageAlt text.',
+  path: ['imageAlt'],
 });
 
 // Writing/Articles
