@@ -1,0 +1,168 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+
+const baseUrl = import.meta.env.BASE_URL;
+const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+---
+
+<Layout
+  title="Apps & Support | Gerardo Ramirez"
+  description="Discover the mobile apps Gerardo Ramirez builds for family and friends, and get help with any questions."
+  canonical={`${base}support`}
+>
+  <Navigation />
+
+  <main class="page-content" aria-label="Content">
+    <div class="wrapper support-page">
+      <header class="intro">
+        <p class="eyebrow">A few things I’ve made</p>
+        <h1>Small apps, made with care.</h1>
+        <p class="intro-copy">
+          I’m a builder of apps, and I love creating them for my family and friends.
+          This is where I’ll share the mobile apps I make along the way.
+        </p>
+      </header>
+
+      <section class="apps" aria-labelledby="apps-heading">
+        <div class="section-heading">
+          <p class="eyebrow">From my workbench</p>
+          <h2 id="apps-heading">My apps</h2>
+        </div>
+        <p>
+          I’m always tinkering on something new. Check back to see the apps as they’re ready to share.
+        </p>
+      </section>
+
+      <aside class="support-note" aria-labelledby="support-heading">
+        <div>
+          <p class="eyebrow">Need a hand?</p>
+          <h2 id="support-heading">I’m happy to help.</h2>
+          <p>
+            Questions, ideas, or something not working quite right? Send me a note and I’ll get back to you.
+          </p>
+        </div>
+        <a class="email-link" href="mailto:support@muyal.io">support@muyal.io</a>
+      </aside>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .page-content {
+    padding: clamp(2.5rem, 7vw, 6rem) 0 var(--space-xl);
+  }
+
+  .support-page {
+    animation: fade-rise 0.7s ease both;
+  }
+
+  .intro {
+    max-width: 46rem;
+    margin-bottom: clamp(4rem, 10vw, 7rem);
+  }
+
+  .eyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.85rem;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    max-width: 12ch;
+  }
+
+  .intro-copy {
+    color: var(--color-text-muted);
+    font-size: clamp(1.125rem, 2.2vw, 1.35rem);
+    line-height: 1.65;
+    max-width: 39rem;
+  }
+
+  .apps {
+    border-top: 1px solid var(--color-border);
+    padding: 1.5rem 0 3rem;
+    max-width: 46rem;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .section-heading .eyebrow {
+    margin-bottom: 0;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.75rem;
+  }
+
+  .apps > p,
+  .support-note p:not(.eyebrow) {
+    color: var(--color-text-muted);
+    max-width: 36rem;
+  }
+
+  .support-note {
+    align-items: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    max-width: 46rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .support-note h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .support-note p:not(.eyebrow) {
+    margin-bottom: 0;
+  }
+
+  .email-link {
+    color: var(--color-text);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    text-underline-offset: 0.2em;
+  }
+
+  .email-link:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column-reverse;
+      gap: 0.5rem;
+    }
+
+    .support-note {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+  }
+</style>
