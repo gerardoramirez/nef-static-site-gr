@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+
+const baseUrl = import.meta.env.BASE_URL;
+const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+---
+
+<Layout
+  title="Photography | Gerardo Ramirez"
+  description="Why I take pictures, from cameras and camcorders to the camera in my pocket."
+  canonical={`${base}photography`}
+>
+  <Navigation />
+  <main class="page-content">
+    <div class="wrapper photography">
+      <header class="page-header">
+        <h1>Photography</h1>
+        <p class="lede">A camera in my pocket is a reason to pay attention.</p>
+      </header>
+
+      <section class="story" aria-label="Why I take pictures">
+        <p>
+          I dabble in photography. I don’t always have a plan or a particular subject in
+          mind, but I like having a way to capture the things I notice along the way.
+        </p>
+        <p>
+          There’s a small sense of responsibility that comes with carrying such a powerful
+          camera in my pocket. It feels like an invitation to slow down, look around, and
+          take a picture when something catches my eye.
+        </p>
+        <p>
+          I’ve been taking pictures since cameras first appeared on phones, but my interest
+          in capturing moments goes back further. I’ve used cameras and camcorders since
+          1989, and I still enjoy thinking about the different ways we can record what we see.
+        </p>
+        <p>
+          Some of those moments find their way to <a href="https://unsplash.com/@gerardoramirez">my Unsplash profile</a>,
+          where others can discover and use them.
+        </p>
+      </section>
+
+      <section class="featured" aria-labelledby="featured-heading">
+        <h2 id="featured-heading">A photo that traveled</h2>
+        <p>
+          My most-viewed photo on Unsplash is a simple shot of a Garmin watch on someone’s
+          wrist, taken with an iPhone. It’s a reminder that an everyday moment can find its
+          way to people far beyond where it was captured.
+        </p>
+        <a class="photo-link" href="https://unsplash.com/photos/person-wearing-black-digital-watch-_e8GDRajDhU">
+          View the Garmin watch photo on Unsplash <span aria-hidden="true">→</span>
+        </a>
+        <p class="photo-credit">
+          Photo by <a href="https://unsplash.com/@gerardoramirez?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Gerardo Ramirez</a>
+          on <a href="https://unsplash.com/photos/person-wearing-black-digital-watch-_e8GDRajDhU?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+        </p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-content {
+    padding: var(--space-lg) 0 var(--space-xl);
+  }
+
+  .photography {
+    animation: fade-rise 0.7s ease both;
+  }
+
+  .page-header {
+    margin-bottom: var(--space-xl);
+  }
+
+  .lede {
+    color: var(--color-text-muted);
+    font-size: 1.25rem;
+    max-width: 38em;
+  }
+
+  .story,
+  .featured {
+    max-width: 42em;
+  }
+
+  .story a,
+  .photo-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .featured {
+    margin-top: var(--space-2xl);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+
+  .featured h2 {
+    font-size: 1.5rem;
+  }
+
+  .photo-credit {
+    margin: var(--space-sm) 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+</style>
